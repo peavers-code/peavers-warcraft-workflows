@@ -61,7 +61,7 @@ jobs:
       # All callers run self-hosted; the PERSONAL_ACCESS_TOKEN PAT is retired.
       - name: Mint GitHub App token (Vault OIDC)
         id: ghtoken
-        uses: peavers/.github/actions/gh-app-token@main
+        uses: peavers/.github/actions/gh-app-token@v1
 
       - name: Checkout code
         uses: actions/checkout@v4
@@ -361,7 +361,7 @@ jobs:
       - name: Mint peavers-code token for catalog poke (Vault OIDC)
         id: ghtoken-code
         continue-on-error: true
-        uses: peavers/.github/actions/gh-app-token@main
+        uses: peavers/.github/actions/gh-app-token@v1
         with:
           owner: peavers-code
 

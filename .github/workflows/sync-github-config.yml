@@ -65,7 +65,7 @@ jobs:
       - name: Mint GitHub App token
         if: steps.should-run.outputs.should_run == 'true'
         id: ghtoken
-        uses: peavers/.github/actions/gh-app-token@main
+        uses: peavers/.github/actions/gh-app-token@v1
 
       - name: Checkout workflow-templates
         if: steps.should-run.outputs.should_run == 'true'

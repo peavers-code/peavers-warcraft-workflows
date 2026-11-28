@@ -45,7 +45,7 @@ jobs:
       # All callers run self-hosted; the PERSONAL_ACCESS_TOKEN PAT is retired.
       - name: Mint GitHub App token
         id: ghtoken
-        uses: peavers/.github/actions/gh-app-token@main
+        uses: peavers/.github/actions/gh-app-token@v1
 
       - name: Checkout repository
         uses: actions/checkout@v4
