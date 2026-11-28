@@ -71,7 +71,7 @@ jobs:
         id: ghtoken
         if: ${{ inputs.update_readme && github.event_name == 'push' }}
         continue-on-error: true
-        uses: peavers/.github/actions/gh-app-token@main
+        uses: peavers/.github/actions/gh-app-token@v1
 
       - name: Checkout addon
         uses: actions/checkout@v4
