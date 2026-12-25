@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       use_self_hosted:
-        description: 'Use self-hosted runner instead of GitHub-hosted (default: true)'
+        description: 'Kept for old callers and ignored: every job runs on Blacksmith'
         required: false
         type: boolean
         default: true
@@ -25,8 +25,8 @@ permissions:
 
 jobs:
   auto-merge:
-    # `use_self_hosted` means Blacksmith. The in-cluster `warcraft-runners`
-    # scale set it used to name no longer exists: ARC wedged it half-deleted on
+    # Always Blacksmith; `use_self_hosted` no longer changes
+    # anything. The in-cluster `warcraft-runners` scale set it used to name no longer exists: ARC wedged it half-deleted on
     # 2026-09-25, and a `runs-on` naming a pool that is not there does not fail,
     # it queues - so four days of jobs across every addon repo sat until GitHub
     # cancelled them at 24 hours, with the only signal being the absence of one.
@@ -37,7 +37,7 @@ jobs:
     # RUNNER_LABEL still wins, and is read from the CALLING repository - GitHub
     # resolves a reusable workflow's vars context against the caller - so one
     # variable per addon repo moves a single addon with no commit anywhere.
-    runs-on: ${{ vars.RUNNER_LABEL || (inputs.use_self_hosted && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest') }}
+    runs-on: ${{ vars.RUNNER_LABEL || 'blacksmith-4vcpu-ubuntu-2404' }}
     # Security: Only run for PRs from the same repo (not forks) AND from allowed user
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == inputs.allowed_user
 
@@ -118,7 +118,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.ghtoken.outputs.token }}
 
   notify-failure:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     needs: auto-merge
     if: failure()
     steps:
