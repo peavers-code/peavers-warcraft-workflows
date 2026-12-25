@@ -186,7 +186,7 @@ jobs:
 **Inputs:**
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
-| `use_self_hosted` | No | `true` | Use self-hosted runner |
+| `use_self_hosted` | No | `true` | Ignored: every job runs on Blacksmith |
 
 ---
 
@@ -259,21 +259,8 @@ All calling repositories should have these secrets configured:
 
 ## Runner Configuration
 
-All workflows support both self-hosted and GitHub-hosted runners via the `use_self_hosted` input:
-
-| Input | Required | Default | Description |
-|-------|----------|---------|-------------|
-| `use_self_hosted` | No | `true` | Use self-hosted runner (`true`) or GitHub-hosted ubuntu-latest (`false`) |
-
-**Example using GitHub-hosted runners:**
-```yaml
-jobs:
-  package:
-    uses: peavers-warcraft/workflow-templates/.github/workflows/package-and-release.yml@main
-    with:
-      use_self_hosted: false
-    secrets: inherit
-```
+Every job runs on Blacksmith. `use_self_hosted` is still accepted, so old callers keep working, but it
+changes nothing. The `RUNNER_LABEL` variable on a calling repo overrides the runner.
 
 ## Notes
 
